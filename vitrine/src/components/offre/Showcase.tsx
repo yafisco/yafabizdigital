@@ -14,7 +14,9 @@ type Project = {
   title: string;
   kind: string;
   tech: string;
-  status: "En ligne" | "Terminé" | "En cours de finalisation";
+  status: "En ligne" | "Terminé";
+  /** Carte sur toute la largeur. */
+  wide?: boolean;
   desc: string;
   note?: string;
   href?: string;
@@ -22,10 +24,11 @@ type Project = {
   imageAlt?: string;
 };
 
-// Les projets affichés. Captures réelles dans /public/media. Le premier est mis en avant sur toute la largeur.
+// Les projets affichés. Captures réelles dans /public/media.
 const projects: Project[] = [
   {
     title: "Leeral",
+    wide: true,
     kind: "Application de gestion",
     tech: "Next.js · Supabase",
     status: "En ligne",
@@ -34,6 +37,18 @@ const projects: Project[] = [
     href: "https://leeral-eight.vercel.app",
     image: "/media/leeral-accueil.webp",
     imageAlt: "Page d'accueil de Leeral : « Voyez clair dans votre argent », avec l'écran de l'application sur un téléphone",
+  },
+  {
+    // Outil privé de l'entreprise : jamais de lien ici.
+    title: "SIGMI",
+    kind: "CRM multi-activités",
+    tech: "Next.js · Supabase",
+    status: "En ligne",
+    wide: true,
+    desc: "Les clients, opportunités et projets des 6 pôles de GROUP MI réunis dans un seul outil, au lieu des fichiers Excel et des WhatsApp de chaque collaborateur.",
+    note: "Outil privé, réservé aux équipes de GROUP MI. Développé par Ibrahima Yafa pendant son stage.",
+    image: "/media/sigmi-dashboard.webp",
+    imageAlt: "Tableau de bord de SIGMI : opportunités, pipeline, projets et collaborateurs",
   },
   {
     title: "LifeTrack 365",
@@ -57,17 +72,8 @@ const projects: Project[] = [
     imageAlt: "Page d'accueil d'Ayascope : « Que veux-tu comprendre aujourd'hui ? », avec le médaillon des 114 sourates",
   },
   {
-    title: "SIGMI",
-    kind: "CRM multi-activités",
-    tech: "Next.js · Supabase",
-    status: "En cours de finalisation",
-    desc: "Les clients, opportunités et projets des 6 pôles de GROUP MI réunis dans un seul outil, au lieu des fichiers Excel et des WhatsApp de chaque collaborateur.",
-    note: "Développé par Ibrahima Yafa pendant son stage chez GROUP MI.",
-    image: "/media/sigmi-dashboard.webp",
-    imageAlt: "Tableau de bord de SIGMI : opportunités, pipeline, projets et collaborateurs",
-  },
-  {
     title: "YAFABiz Digital",
+    wide: true,
     kind: "Site vitrine",
     tech: "Next.js",
     status: "Terminé",
@@ -91,9 +97,9 @@ export default function Showcase() {
         />
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {projects.map((p, i) => (
-            <div key={p.title} className={i === 0 ? "md:col-span-2" : ""}>
-              <Reveal delay={i === 0 ? 0 : ((i - 1) % 2) * 0.1}>
-                <ProjectCard project={p} wide={i === 0} />
+            <div key={p.title} className={p.wide ? "md:col-span-2" : ""}>
+              <Reveal delay={p.wide ? 0 : (i % 2) * 0.1}>
+                <ProjectCard project={p} />
               </Reveal>
             </div>
           ))}
@@ -103,8 +109,8 @@ export default function Showcase() {
   );
 }
 
-function ProjectCard({ project: p, wide }: { project: Project; wide?: boolean }) {
-  const pending = p.status === "En cours de finalisation";
+function ProjectCard({ project: p }: { project: Project }) {
+  const wide = p.wide;
   const external = p.href?.startsWith("http");
   const link = external ? { href: p.href, target: "_blank", rel: "noopener noreferrer" } : { href: p.href };
   const visual = (
@@ -136,11 +142,7 @@ function ProjectCard({ project: p, wide }: { project: Project; wide?: boolean })
           <h3 className={`font-extrabold text-white ${wide ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{p.title}</h3>
           <span
             className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
-            style={
-              pending
-                ? { background: "rgba(255,122,26,0.12)", color: "var(--color-brand-light)" }
-                : { background: "rgba(255,255,255,0.08)", color: "#fff" }
-            }
+            style={{ background: "rgba(255,255,255,0.08)", color: "#fff" }}
           >
             {p.status}
           </span>
