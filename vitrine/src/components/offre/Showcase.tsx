@@ -46,9 +46,9 @@ const projects: Project[] = [
     status: "En ligne",
     wide: true,
     desc: "Les clients, opportunités et projets des 6 pôles de GROUP MI réunis dans un seul outil, au lieu des fichiers Excel et des WhatsApp de chaque collaborateur.",
-    note: "Outil privé, réservé aux équipes de GROUP MI. Développé par Ibrahima Yafa pendant son stage.",
-    image: "/media/sigmi-dashboard.webp",
-    imageAlt: "Tableau de bord de SIGMI : opportunités, pipeline, projets et collaborateurs",
+    note: "Outil privé, réservé aux équipes de GROUP MI. Développé par Ibrahima Yafa pendant son stage. Les chiffres de la capture sont fictifs.",
+    image: "/media/sigmi-demo.webp",
+    imageAlt: "Tableau de bord de la direction dans SIGMI, avec des données fictives : facturation, points à traiter, chiffre d'affaires sur 12 mois et devis",
   },
   {
     title: "LifeTrack 365",
